@@ -219,6 +219,7 @@ def main(argv: list[str] | None = None) -> int:
                 if (
                     existing
                     and existing.get("status") == "completed"
+                    and (checkpoint_dir / f"{run_id}.pt").is_file()
                     and not args.force
                 ):
                     continue

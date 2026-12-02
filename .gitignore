@@ -10,8 +10,20 @@ results/smoke/
 results/checkpoints/
 results/logs/
 results/embeddings/
+report-assets/
+results/results.csv
+results/ablation_results.csv
+results/analysis/confusion_matrices.json
+results/analysis/duplicate_audit.csv
+results/analysis/embeddings_index.json
+results/analysis/per_class_metrics.csv
+results/analysis/predictions_status.json
+results/analysis/raw_vs_filtered_*.csv
+results/analysis/structural_delta_*.csv
+results/analysis/summary.json
+reports/data_inventory.csv
+reports/figures/
 reports/figures_smoke/
-reports/tables_smoke/
 *.log
 *.err
 

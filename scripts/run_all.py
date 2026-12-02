@@ -3,7 +3,7 @@
 Runs, in order: data preparation, graph statistics, duplicate/leakage audit, the
 240 primary runs, the H2GCN ablations, statistical analysis and all figures. Every
 step is a separate process, so a failed or interrupted step can be resumed by
-re-running the same command (completed runs are skipped by the runners).
+re-running the same command (completed runs with local checkpoints are skipped).
 
 Examples
 --------
@@ -191,16 +191,6 @@ def main(argv: list[str] | None = None) -> int:
                 "-m", "scripts.evaluate_predictions",
                 "--results", str(results_dir / "results.json"),
                 "--output-dir", str(analysis_dir),
-            ],
-        )
-        if code != 0:
-            return code
-        code = run_step(
-            "Markdown tables",
-            [
-                "-m", "scripts.export_tables",
-                "--analysis", str(analysis_dir),
-                "--output-dir", str(PROJECT_ROOT / "reports" / ("tables_smoke" if args.smoke else "tables")),
             ],
         )
         if code != 0:
